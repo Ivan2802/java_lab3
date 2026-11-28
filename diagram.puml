@@ -1,0 +1,136 @@
+@startuml
+package "log" {
+    interface Tellable {
+      + tell(): void
+      + phrase(): String
+  }
+}
+package "time" {
+    class DayTime {
+      + time: int
+      + get_time(): int
+      + time_passed(t: int): void
+      + time_passed(): void
+      + get_day_time(): void
+  }
+}
+package "main" {
+    class Main {
+      + main(args: String): void
+  }
+}
+package "interfaces" {
+    interface Clingable {
+      + cling(): void
+  }
+    interface Eatable {
+      + starve(): void
+      + eat(): void
+  }
+    interface Movable {
+      + go(): void
+      + pull(): void
+      + sit(): void
+      + climb(): void
+      + put(): void
+  }
+    interface Seeable {
+      + see(p: Place): void
+  }
+}
+package "character" {
+    class Character extends Entity implements Movable, Clingable, Tellable, Eatable, Seeable {
+      - state: State
+      + get_state(): State
+      + go(p: Place): void
+      + pull(v: Vehicle): void
+      + put(v: Vehicle): void
+      + sit(): void
+      + sit(place: Vehicle): void
+      + cling(v: Vehicle): void
+      + tell(): void
+      + phrase(): String
+      + phrase(state: State): String
+      + phrase(name: String): String
+      + phrase(n: int): String
+      + phrase(n: float): String
+      + starve(): void
+      + eat(): void
+      + see(p: Place): void
+      + climb(p: Place): void
+      + climb(): void
+      + put(): void
+      + pull(): void
+      + go(): void
+      + cling(): void
+  }
+    abstract Entity {
+      - name: String
+      - position: int
+      - speed: int
+      + get_speed(): int
+      + get_name(): String
+      + get_positioin(): int
+      + change_position(offset: int): void
+      + get_state(): State
+      + set_name(name: String): void
+      + hashCode(): int
+      + toString(): String
+      + equals(obj: Object): boolean
+  }
+}
+package "enums" {
+    enum ItemState {
+      CLOSE
+      OPEN
+      - message: String
+      + getMessage(): String
+  }
+    enum State {
+      SIT
+      STAND
+      CLING
+      STARVE
+      FULL
+      - message: String
+      + getMessage(): String
+  }
+}
+package "items" {
+    class Car extends Vehicle {
+  }
+    class Meal {
+      - name: String
+  }
+    class Motorbike extends Vehicle {
+  }
+    abstract Vehicle {
+      - speed: int
+      - name: String
+      + get_name(): String
+      + toString(): String
+  }
+}
+package "place" {
+    class Barn extends Place {
+      - door: Door
+      + get_state(): ItemState
+      + phrase(state: ItemState): String
+      + tell_state(): void
+      + open(): void
+      + close(): void
+  }
+    class Place implements Tellable {
+      - name: String
+      - position: int
+      + content: Object
+      + get_position(): int
+      + get_name(): String
+      + get_content(): Object
+      + tell(): void
+      + phrase(): String
+      + phrase(name: String): String
+  }
+}
+  Character o-- State: contains
+@enduml
