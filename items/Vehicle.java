@@ -1,7 +1,7 @@
 package items;
 
 
-public abstract class Vehicle {
+public abstract sealed class Vehicle permits Car, Motorbike {
     private int speed;
     private String name;
     public Vehicle(String name, int speed) {

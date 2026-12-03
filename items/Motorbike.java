@@ -1,6 +1,6 @@
 package items;
 
-public class Motorbike extends Vehicle {
+public non-sealed class Motorbike extends Vehicle {
     public Motorbike(String name, int speed) {
         super(name, speed);
     }

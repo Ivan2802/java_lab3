@@ -13,6 +13,10 @@ import items.Meal;
 
 public class Character extends Entity implements  Movable, Clingable, Tellable, Eatable, Seeable {
     private State state;
+    public Character(String name) {
+        super(name);
+        this.state = State.STAND;
+    }
     public Character(String name, State state) {
         super(name);
         if (state == null) {
@@ -25,12 +29,21 @@ public class Character extends Entity implements  Movable, Clingable, Tellable, 
         return state;
     }
     public void go(Place p) {
-        float time = Math.abs((float)p.get_position() - (float)this.get_positioin())/(float)this.get_speed();
+        float time = Math.abs((float)p.get_position() - (float)this.get_position())/(float)this.get_speed();
         tell(phrase(this.get_name()), phrase("идти"), phrase(p.get_name()), phrase("speed:"), phrase(this.get_speed()), phrase("time:"), phrase(time));
-        this.change_position(p.get_position());
+        this.set_position(p.get_position());
         if (p.get_content() != null) {
             if (p.get_content()[0] instanceof Meal) {
                 eat();
+            }
+        }
+        Object[] content = p.get_content();
+        if (content != null) {
+            for (Object item : content) {
+                if (item instanceof Meal) {
+                    eat();
+                    break;
+                }
             }
         }
     }

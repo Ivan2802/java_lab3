@@ -12,11 +12,11 @@ import items.Meal;
 
 public class Main {
     public static void main(String[] args) {
-        Character k1 = new Character("Клепка", null);
-        Character k2 = new Character("Кубик", null);
-        Character n = new Character("Незнайка", null);
+        Character k1 = new Character("Клепка");
+        Character k2 = new Character("Кубик");
+        Character n = new Character("Незнайка");
         ArrayList<Character> persons = new ArrayList<Character>(List.of(k1, k2, n));
-        Character p = new Character("Полицейский", null);
+        Character p = new Character("Полицейский");
 
         Car car = new Car("машина");
         Motorbike mb = new Motorbike("мотоцикл");

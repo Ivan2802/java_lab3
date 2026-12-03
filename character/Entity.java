@@ -17,11 +17,14 @@ public abstract class Entity {
     public String get_name() {
         return name;
     }
-    public int get_positioin() {
+    public int get_position() {
         return position;
     }
     public void change_position(int offset) {
         position += offset;
+    }
+    public void set_position(int pos) {
+        position=pos;
     }
     public abstract State get_state();
     public void set_name(String name) {
