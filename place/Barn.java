@@ -1,5 +1,7 @@
 package place;
 
+import java.util.ArrayList;
+
 import enums.ItemState;
 
 public class Barn extends Place {
@@ -8,9 +10,9 @@ public class Barn extends Place {
         super(name, position);
         this.door = new Door("дверь", ItemState.OPEN);
     }
-    public Barn(String name, int position, Object... content) {
+    public Barn(String name, int position, ArrayList<?> content) {
         this(name, position);
-        this.content = content;
+        this.content = new ArrayList<>();
         this.door = new Door("дверь", ItemState.OPEN);
     }
     public ItemState get_state() {

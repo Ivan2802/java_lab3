@@ -1,11 +1,13 @@
 package place;
 
 import log.Tellable;
+import java.util.ArrayList;
 
 public class Place implements Tellable {
     private String name;
     private int position;
-    protected Object[] content;
+    public ArrayList<Object> content;
+    public ArrayList<Object> past_content = new ArrayList<>();
     public Place(String name) {
         this(name, 0);
     }
@@ -13,9 +15,9 @@ public class Place implements Tellable {
         this.name = name;
         this.position = position;
     }
-    public Place(String name, int position, Object... content) {
+    public Place(String name, int position, ArrayList<?> content) {
         this(name, position);
-        this.content = content;
+        this.content = new ArrayList<>(content);
     }
     public int get_position() {
         return position;
@@ -23,7 +25,7 @@ public class Place implements Tellable {
     public String get_name() {
         return name;
     }
-    public Object[] get_content() {
+    public ArrayList<Object> get_content() {
         return content;
     }
 

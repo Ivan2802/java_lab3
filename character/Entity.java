@@ -1,5 +1,7 @@
 package character;
 
+import java.util.Random;
+
 import enums.*;
 
 public abstract class Entity {
@@ -9,7 +11,7 @@ public abstract class Entity {
     protected Entity(String name) {
         this.name = name;
         this.position = 0;
-        this.speed = 60;
+        this.speed = new Random().nextInt(10, 70);
     }
     public int get_speed() {
         return speed;

@@ -8,6 +8,9 @@ import items.Vehicle;
 import log.Tellable;
 import place.Place;
 import time.DayTime;
+
+import java.util.ArrayList;
+
 import enums.*;
 import items.Meal;
 
@@ -32,16 +35,17 @@ public class Character extends Entity implements  Movable, Clingable, Tellable, 
         float time = Math.abs((float)p.get_position() - (float)this.get_position())/(float)this.get_speed();
         tell(phrase(this.get_name()), phrase("идти"), phrase(p.get_name()), phrase("speed:"), phrase(this.get_speed()), phrase("time:"), phrase(time));
         this.set_position(p.get_position());
-        if (p.get_content() != null) {
-            if (p.get_content()[0] instanceof Meal) {
-                eat();
-            }
-        }
-        Object[] content = p.get_content();
+        // if (p.get_content() != null) {
+        //     if (p.get_content()[0] instanceof Meal) {
+        //         eat();
+        //     }
+        // }
+        ArrayList<Object> content = p.get_content();
         if (content != null) {
             for (Object item : content) {
                 if (item instanceof Meal) {
                     eat();
+                    p.content.remove(0);
                     break;
                 }
             }
